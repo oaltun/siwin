@@ -138,11 +138,11 @@ proc `=destroy`(globals: SiwinGlobalsCocoaObj) {.siwin_destructor.} =
       inc index
 
 var
-  initialized: bool
-  appDelegateClass, windowClass, softwareViewClass, openglViewClass, metalViewClass: ObjcClass
-  windows: seq[WindowCocoa]
-  legacyCocoaGlobals: SiwinGlobalsCocoa
-  cocoaTimeoutGeneration: Atomic[int64]
+  initialized*: bool
+  appDelegateClass*, windowClass*, softwareViewClass*, openglViewClass*, metalViewClass*: ObjcClass
+  windows*: seq[WindowCocoa]
+  legacyCocoaGlobals*: SiwinGlobalsCocoa
+  cocoaTimeoutGeneration*: Atomic[int64]
 proc init
 
 const

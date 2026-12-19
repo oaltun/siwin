@@ -11,6 +11,9 @@ when not siwin_use_lib:
     import ./platforms/wayland/[siwinGlobals]
   elif defined(windows):
     import ./platforms/winapi/offscreen
+  elif defined(macosx):
+    import ./platforms/cocoa/offscreen
+    import ./platforms/cocoa/window as cocoaWindow
 
   proc newOpenglContext*(
     globals: SiwinGlobals
@@ -30,6 +33,11 @@ when not siwin_use_lib:
 
     elif defined(windows):
       newOpenglContextWinapi()
+    elif defined(macosx):
+      if globals of SiwinGlobalsCocoa:
+        globals.SiwinGlobalsCocoa.newOpenglContextCocoa()
+      else:
+        raise ValueError.newException("Unsupported platform on macOS")
 
 
 proc siwin_new_opengl_context(globals: SiwinGlobals): Window {.siwin_import_export.} =
